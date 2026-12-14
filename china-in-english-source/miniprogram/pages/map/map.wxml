@@ -1,0 +1,101 @@
+<view class="page-shell">
+    <view class="hero">
+        <text class="eyebrow">EXPLORE CHINA · IN ENGLISH</text>
+        <text class="title">{{title}}</text>
+        <text class="subtitle">{{subtitle}}</text>
+    </view>
+
+    <view class="progress-card card">
+        <view class="progress-copy">
+            <text class="progress-label">YOUR JOURNEY</text>
+            <text class="progress-num">{{exploredCount}} / {{totalCount}} cities explored</text>
+        </view>
+        <view class="progress-track">
+            <view class="progress-fill" style="width: {{(exploredCount * 100) / totalCount}}%"></view>
+        </view>
+    </view>
+
+    <view class="state-card card" wx:if="{{viewState === 'loading'}}">
+        <view class="spinner"></view>
+        <text class="state-title">Unfolding the map...</text>
+        <text class="muted">Getting the cities ready for you.</text>
+    </view>
+
+    <view class="state-card card" wx:elif="{{viewState === 'error'}}">
+        <text class="state-icon">!</text>
+        <text class="state-title">Something went wrong</text>
+        <text class="muted">We could not load the local content.</text>
+        <button class="primary-button" bindtap="handleRetry">Try again</button>
+    </view>
+
+    <view wx:else>
+        <view class="map-frame">
+            <view class="map-board">
+                <text wx:for="{{zones}}" wx:key="label" class="zone-label" style="left: {{item.x}}%; top: {{item.y}}%">{{item.label}}</text>
+
+                <view wx:for="{{routes}}" wx:key="id" class="route" style="left: {{item.x}}%; top: {{item.y}}%; width: {{item.length}}rpx; transform: rotate({{item.angle}}deg)"></view>
+
+                <view wx:for="{{points}}" wx:key="id" class="node {{item.id === activeId ? 'node-active' : ''}}" style="left: {{item.x}}%; top: {{item.y}}%" data-id="{{item.id}}" bindtap="onNodeTap">
+                    <view class="node-dot" style="background-color: {{item.color}}">
+                        <text wx:if="{{item.explored}}" class="node-check">✓</text>
+                    </view>
+                    <view class="node-label">
+                        <text>{{item.name}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <view class="map-caption">
+            <text class="map-caption-mark">◎</text>
+            <text class="map-caption-text">{{hint}}</text>
+        </view>
+
+        <button class="start-button" bindtap="startExplore">START EXPLORING →</button>
+
+        <view class="preview card" wx:if="{{selected}}">
+            <view class="preview-top">
+                <text class="preview-emoji">{{selected.emoji}}</text>
+                <view class="preview-head">
+                    <text class="preview-name">{{selected.name}} · {{selected.cn}}</text>
+                    <text class="preview-region">{{selected.region}} · {{selected.regionCn}}</text>
+                </view>
+                <text class="preview-close" bindtap="closePreview">×</text>
+            </view>
+            <text class="preview-tagline">{{selected.tagline}}</text>
+            <view class="preview-foot">
+                <text class="preview-status">{{selected.explored ? '✓ Explored · revisit anytime' : 'New stop · 5 chapters to explore'}}</text>
+                <view class="preview-go" data-id="{{selected.id}}" bindtap="openDetail">Explore city →</view>
+            </view>
+        </view>
+
+        <view class="action-row">
+            <view class="action-card card" bindtap="openList">
+                <text class="action-emoji">▤</text>
+                <text class="action-title">Browse All</text>
+                <text class="action-desc">{{totalCount}} places · search &amp; filter</text>
+            </view>
+            <view class="action-card card" bindtap="openQuiz">
+                <text class="action-emoji">✎</text>
+                <text class="action-title">Culture Quiz</text>
+                <text class="action-desc">10 questions · best {{bestScore}}/10</text>
+            </view>
+        </view>
+        <view class="action-row action-row-single">
+            <view class="action-card card" bindtap="openFavorites">
+                <text class="action-emoji">★</text>
+                <text class="action-title">My Places</text>
+                <text class="action-desc">{{favoritesCount}} saved places</text>
+            </view>
+            <view class="action-card card action-card-note">
+                <text class="action-emoji">✦</text>
+                <text class="action-title">Double-tap Words</text>
+                <text class="action-desc">Inside a city: double-tap any English word for a culture note</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="footer">
+        <text>Read in English. Travel with curiosity.</text>
+    </view>
+</view>

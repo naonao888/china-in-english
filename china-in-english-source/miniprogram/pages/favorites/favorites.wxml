@@ -1,0 +1,39 @@
+<view class="page-shell">
+    <view class="fav-head">
+        <text class="eyebrow">MY PLACES</text>
+        <text class="title">Your saved stops</text>
+        <text class="muted">Places you bookmarked are kept on this device — no login needed.</text>
+    </view>
+
+    <view wx:if="{{viewState === 'empty'}}" class="state-card card">
+        <text class="state-icon">☆</text>
+        <text class="state-title">Nothing saved yet</text>
+        <text class="muted">Open any place and tap "Save this place" to keep it here.</text>
+        <button class="primary-button" bindtap="goHome">Explore the map</button>
+    </view>
+
+    <view wx:else>
+        <view class="list-head">
+            <text class="section-title">Saved</text>
+            <text class="list-count">{{count}} places</text>
+        </view>
+        <view class="fav-item card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+            <view class="fav-emoji" style="background-color: {{item.color}}">
+                <text>{{item.emoji}}</text>
+            </view>
+            <view class="fav-body">
+                <view class="fav-name-row">
+                    <text class="fav-name">{{item.name}}</text>
+                    <text class="fav-cn">{{item.cn}}</text>
+                </view>
+                <text class="fav-tagline">{{item.tagline}}</text>
+                <text class="fav-region">{{item.region}}</text>
+            </view>
+            <text class="fav-arrow">→</text>
+        </view>
+    </view>
+
+    <view class="back-row" bindtap="goHome">
+        <text>← Back to the journey map</text>
+    </view>
+</view>

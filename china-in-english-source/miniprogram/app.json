@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/map/map",
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/quiz/quiz",
+    "pages/favorites/favorites"
+  ],
+  "window": {
+    "navigationBarTitleText": "China in English",
+    "navigationBarBackgroundColor": "#F7F4EE",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F4EE",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

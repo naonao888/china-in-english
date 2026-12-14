@@ -1,0 +1,9 @@
+{
+  "desc": "China in English 小程序站点地图：所有页面允许被索引",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

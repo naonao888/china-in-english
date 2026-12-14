@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="China in English — explore the places, flavours and stories of China, one region at a time, all in English." />
+  <title>China in English · 用英语探索中国</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <span class="brand-seal">中</span>
+      <span class="brand-text">China in English<small>用英语探索中国</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#journey">Journey Map</a>
+      <a href="#explore">Explore</a>
+      <a href="#quiz">Culture Quiz</a>
+      <a href="#" id="navFavorites">My Places <span id="favCount" class="fav-count">0</span></a>
+      <span class="lang-badge">EN</span>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">EXPLORE CHINA · IN ENGLISH</p>
+        <h1>Read China<br /><em>in English.</em></h1>
+        <p class="hero-sub">Twelve places, seven regions, hundreds of years of stories. Each stop comes with an English introduction, local highlights, cultural notes and key words to take with you.</p>
+        <div class="hero-stats">
+          <div><strong id="statPlaces">12</strong><span>PLACES</span></div>
+          <i></i>
+          <div><strong>7</strong><span>REGIONS</span></div>
+          <i></i>
+          <div><strong>60+</strong><span>KEY WORDS</span></div>
+        </div>
+        <a class="hero-cta" href="#journey">Start exploring <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-sun"></div>
+        <div class="hero-mountain m1"></div>
+        <div class="hero-mountain m2"></div>
+        <div class="hero-mountain m3"></div>
+        <div class="hero-calligraphy">山河</div>
+      </div>
+    </section>
+
+    <section id="journey" class="journey section-wrap">
+      <div class="section-kicker">01 / THE JOURNEY MAP</div>
+      <h2 class="section-title">Start anywhere. Follow your curiosity.</h2>
+      <p class="section-sub">一张抽象的旅行节点图，不是地理地图。点选城市开始英文探索；在城市故事里双击任意英文单词，可查看词义或背后的文化注解。</p>
+      <div class="journey-progress">
+        <span>YOUR JOURNEY</span>
+        <strong id="journeyCount">0 / 12 cities explored</strong>
+        <div class="journey-track"><i id="journeyFill"></i></div>
+      </div>
+      <div class="journey-board" id="journeyBoard"></div>
+      <p class="journey-caption">◎ A journey map, not a geographic one. Tap a city to begin.</p>
+      <div class="journey-actions">
+        <button class="btn btn-primary" id="journeyStart">Start exploring →</button>
+      </div>
+      <div class="journey-preview" id="journeyPreview" hidden></div>
+    </section>
+
+    <section id="explore" class="explore section-wrap">
+      <div class="section-kicker">02 / THE GUIDE</div>
+      <h2 class="section-title">Pick a place. Learn its story.</h2>
+      <p class="section-sub">全部介绍为英文，附中文地名与关键词对照。搜索英文关键词或按地区筛选。</p>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search a city, food or keyword…" autocomplete="off" />
+        </label>
+        <div id="regionChips" class="chips"></div>
+      </div>
+
+      <div class="result-row">
+        <span id="resultCount" class="result-count"></span>
+        <span class="result-hint">Tap a card to read the full English guide</span>
+      </div>
+
+      <div id="placeGrid" class="grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-icon">○</div>
+        <h3>No places found</h3>
+        <p>Try another English keyword or pick a different region.</p>
+        <button id="clearSearch" class="btn btn-primary">Clear search</button>
+      </div>
+    </section>
+
+    <section id="quiz" class="quiz-section section-wrap">
+      <div class="quiz-layout">
+        <div class="quiz-intro">
+          <div class="section-kicker light">03 / CULTURE QUIZ</div>
+          <h2>How well do you<br /><em>know China?</em></h2>
+          <p>Ten quick questions drawn from the stories in this guide. No login, no timer — just a small test of what you have read.</p>
+          <div class="quiz-best">Best score: <strong id="bestScore">0</strong> / 10</div>
+        </div>
+        <div class="quiz-card" id="quizCard"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <span class="brand-seal small">中</span>
+        <strong>China in English</strong>
+        <p>Read in English. Travel with curiosity.</p>
+      </div>
+      <div class="footer-links">
+        <span>12 places · 10 quiz questions · 100% offline content</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal" id="detailModal" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Place guide">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal lookup-modal" id="lookupModal" hidden>
+    <div class="modal-backdrop" id="lookupBackdrop"></div>
+    <div class="lookup-panel" role="dialog" aria-modal="true" aria-label="Word or culture note">
+      <button class="modal-close" id="lookupClose" aria-label="Close">×</button>
+      <div id="lookupContent"></div>
+    </div>
+  </div>
+
+  <script src="./data/places.js"></script>
+  <script src="./data/explore.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

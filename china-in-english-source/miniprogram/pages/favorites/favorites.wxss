@@ -1,0 +1,123 @@
+.fav-head {
+    display: flex;
+    flex-direction: column;
+    padding: 20rpx 8rpx 30rpx;
+}
+
+.title {
+    margin-top: 14rpx;
+    font-size: 44rpx;
+    font-weight: 800;
+}
+
+.fav-head .muted {
+    margin-top: 12rpx;
+}
+
+.list-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 10rpx 8rpx 20rpx;
+}
+
+.list-count {
+    color: #9A8F82;
+    font-size: 24rpx;
+}
+
+.fav-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20rpx;
+    padding: 20rpx;
+}
+
+.fav-emoji {
+    display: flex;
+    width: 108rpx;
+    height: 108rpx;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18rpx;
+    font-size: 52rpx;
+}
+
+.fav-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-left: 22rpx;
+}
+
+.fav-name-row {
+    display: flex;
+    align-items: baseline;
+}
+
+.fav-name {
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.fav-cn {
+    margin-left: 10rpx;
+    color: #A2988A;
+    font-size: 22rpx;
+}
+
+.fav-tagline {
+    margin-top: 8rpx;
+    color: #6F665C;
+    font-size: 23rpx;
+    line-height: 1.45;
+}
+
+.fav-region {
+    margin-top: 8rpx;
+    color: #B23A2E;
+    font-size: 20rpx;
+    letter-spacing: 1rpx;
+}
+
+.fav-arrow {
+    margin-left: 12rpx;
+    color: #B23A2E;
+    font-size: 28rpx;
+}
+
+.state-card {
+    display: flex;
+    min-height: 340rpx;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    padding: 36rpx;
+    text-align: center;
+}
+
+.state-icon {
+    color: #B23A2E;
+    font-size: 64rpx;
+}
+
+.state-title {
+    margin-top: 20rpx;
+    font-size: 34rpx;
+    font-weight: 700;
+}
+
+.primary-button {
+    margin-top: 28rpx;
+    background: #B23A2E;
+    color: #FFFFFF;
+    font-size: 27rpx;
+}
+
+.back-row {
+    margin-top: 36rpx;
+    text-align: center;
+    color: #9A8F82;
+    font-size: 25rpx;
+}

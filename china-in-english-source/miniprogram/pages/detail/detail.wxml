@@ -1,0 +1,127 @@
+<view class="page-shell" wx:if="{{viewState === 'ready'}}">
+    <view class="detail-hero" style="background-color: {{accent}}">
+        <view class="hero-line">
+            <text class="hero-emoji">{{place.emoji}}</text>
+            <view class="hero-head">
+                <text class="hero-region">{{place.region}} · {{place.cn}}</text>
+                <text class="hero-name">{{place.name}}</text>
+            </view>
+        </view>
+        <text class="hero-tagline">{{place.tagline}}</text>
+    </view>
+
+    <view class="progress-card card">
+        <view class="progress-copy">
+            <text class="progress-label">EXPLORING {{place.name}}</text>
+            <text class="progress-num">{{completed ? 'Complete' : 'Chapter ' + chapterNo + ' / ' + chapterCount}}</text>
+        </view>
+        <view class="progress-track">
+            <view class="progress-fill" style="width: {{progressPct}}%"></view>
+        </view>
+    </view>
+
+    <view class="tip-card">
+        <text class="tip-mark">✦</text>
+        <text class="tip-text">Double-tap any English word in the story to see its meaning or the culture behind it.</text>
+    </view>
+
+    <view class="chapter-card card" wx:if="{{!completed}}">
+        <view class="chapter-head">
+            <text class="chapter-no">{{chapter.no}}</text>
+            <text class="section-title">{{chapter.title}}</text>
+        </view>
+        <text class="chapter-tip">{{chapter.tip}}</text>
+        <view class="chapter-divider"></view>
+
+        <block wx:for="{{chapter.blocks}}" wx:for-item="block" wx:key="id">
+            <view wx:if="{{block.type === 'head'}}" class="block-head">
+                <view class="block-dot" style="background-color: {{accent}}"></view>
+                <text>{{block.text}}</text>
+            </view>
+
+            <view wx:elif="{{block.type === 'words'}}" class="words-box">
+                <view wx:for="{{block.items}}" wx:for-item="word" wx:key="en" class="word-chip" data-word="{{word.en}}" bindtap="onWordChipTap">
+                    <text class="word-chip-en">{{word.en}}</text>
+                    <text class="word-chip-cn">{{word.cn}}</text>
+                </view>
+            </view>
+
+            <view wx:elif="{{block.type === 'fact'}}" class="fact-box">
+                <text class="fact-label">DID YOU KNOW?</text>
+                <view class="para-box">
+                    <text wx:for="{{block.tokens}}" wx:for-item="tok" wx:key="k" class="token {{tok.known ? 'token-known' : ''}}" space="nbsp" data-word="{{tok.w}}" data-key="{{tok.k}}" data-ci="{{block.ci}}" bindtap="onTokenTap">{{tok.t}}</text>
+                </view>
+            </view>
+
+            <view wx:else class="para-box {{block.type === 'note' ? 'note-box' : ''}}">
+                <text wx:for="{{block.tokens}}" wx:for-item="tok" wx:key="k" class="token {{tok.known ? 'token-known' : ''}}" space="nbsp" data-word="{{tok.w}}" data-key="{{tok.k}}" data-ci="{{block.ci}}" bindtap="onTokenTap">{{tok.t}}</text>
+            </view>
+        </block>
+    </view>
+
+    <view class="complete-card card" wx:else>
+        <text class="complete-emoji">✦</text>
+        <text class="complete-title">Exploration complete!</text>
+        <text class="complete-desc">You finished all {{chapterCount}} chapters of {{place.name}}. {{exploredCount}} cities explored so far · {{lookupCount}} words looked up.</text>
+        <button class="start-button" bindtap="exploreNext">{{nextPlace ? 'Next stop: ' + nextPlace.name + ' →' : 'Back to the journey map →'}}</button>
+    </view>
+
+    <view class="nav-row" wx:if="{{!completed}}">
+        <view class="nav-button {{chapterIndex > 0 ? '' : 'nav-button-off'}}" bindtap="prevChapter">← Previous</view>
+        <view class="nav-button nav-button-main" bindtap="nextChapter">{{chapterIndex < chapterCount - 1 ? 'Continue →' : 'Finish exploring ✓'}}</view>
+    </view>
+
+    <view class="button-row">
+        <button class="fav-button {{isFav ? 'fav-button-on' : ''}}" bindtap="toggleFav">{{isFav ? '★ Saved' : '☆ Save this place'}}</button>
+        <button class="quiz-button" bindtap="openQuiz">Take the quiz →</button>
+    </view>
+
+    <view class="back-row" bindtap="goMap">
+        <text>← Back to the journey map</text>
+    </view>
+</view>
+
+<view class="page-shell" wx:elif="{{viewState === 'loading'}}">
+    <view class="state-card card">
+        <view class="spinner"></view>
+        <text class="state-title">Loading the story...</text>
+    </view>
+</view>
+
+<view class="page-shell" wx:else>
+    <view class="state-card card">
+        <text class="state-icon">!</text>
+        <text class="state-title">Place not found</text>
+        <text class="muted">This place is not in the local guide.</text>
+        <button class="quiz-button" bindtap="goMap">Back to the journey map</button>
+    </view>
+</view>
+
+<view class="lookup-mask" wx:if="{{lookup}}" bindtap="closeLookup">
+    <view class="lookup-card" catchtap="noop">
+        <view class="lookup-top">
+            <text class="lookup-tag">{{lookup.tag === 'CULTURE' ? 'CULTURE NOTE' : (lookup.tag === 'VOCAB' ? 'WORD NOTE' : 'GENERAL WORD')}}</text>
+            <text class="lookup-close" bindtap="closeLookup">×</text>
+        </view>
+        <text class="lookup-en">{{lookup.en}}</text>
+        <text class="lookup-cn">{{lookup.cn}}</text>
+        <view class="lookup-divider"></view>
+        <text class="lookup-note">{{lookup.note}}</text>
+        <text class="lookup-topic">TOPIC · {{lookup.topic}}</text>
+
+        <view wx:if="{{lookup.context}}" class="lookup-context">
+            <text class="lookup-label">IN CONTEXT</text>
+            <text class="lookup-context-text">{{lookup.context}}</text>
+        </view>
+
+        <view class="lookup-related">
+            <text class="lookup-label">KEY WORDS IN THIS CITY</text>
+            <view class="chip-row">
+                <view wx:for="{{place.words}}" wx:key="en" class="chip" data-word="{{item.en}}" bindtap="onWordChipTap">
+                    <text>{{item.en}}</text>
+                </view>
+            </view>
+        </view>
+        <text class="lookup-count">Looked up {{lookupCount}} words so far</text>
+    </view>
+</view>

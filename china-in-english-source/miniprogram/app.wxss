@@ -1,0 +1,46 @@
+page {
+    min-height: 100%;
+    background: #F7F4EE;
+    color: #26221E;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+button {
+    border-radius: 12rpx;
+}
+
+button::after {
+    border: none;
+}
+
+.page-shell {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 36rpx 28rpx 72rpx;
+}
+
+.card {
+    box-sizing: border-box;
+    border: 2rpx solid #E7DFD2;
+    border-radius: 24rpx;
+    background: #FFFFFF;
+}
+
+.eyebrow {
+    color: #B23A2E;
+    font-size: 22rpx;
+    font-weight: 700;
+    letter-spacing: 3rpx;
+}
+
+.section-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #26221E;
+}
+
+.muted {
+    color: #7A7268;
+    font-size: 26rpx;
+    line-height: 1.65;
+}

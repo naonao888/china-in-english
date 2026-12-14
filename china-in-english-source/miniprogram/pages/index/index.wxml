@@ -1,0 +1,105 @@
+<view class="page-shell">
+    <view class="hero">
+        <text class="eyebrow">EXPLORE CHINA · IN ENGLISH</text>
+        <text class="title">{{title}}</text>
+        <text class="subtitle">{{subtitle}}</text>
+        <view class="hero-stats">
+            <view class="stat">
+                <text class="stat-num">{{totalCount}}</text>
+                <text class="stat-label">PLACES</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat">
+                <text class="stat-num">{{regionCount}}</text>
+                <text class="stat-label">REGIONS</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat">
+                <text class="stat-num">{{favoritesCount}}</text>
+                <text class="stat-label">SAVED</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="search-bar">
+        <text class="search-icon">⌕</text>
+        <input class="search-input" placeholder="Search a city, food or keyword..." placeholder-class="search-placeholder" value="{{keyword}}" bindinput="onKeywordInput" confirm-type="search" />
+        <view wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword">
+            <text>×</text>
+        </view>
+    </view>
+
+    <scroll-view class="region-bar" scroll-x="true" show-scrollbar="false">
+        <view wx:for="{{regions}}" wx:key="key" class="region-chip {{item.key === activeRegion ? 'region-chip-active' : ''}}" data-key="{{item.key}}" bindtap="onRegionTap">
+            <text>{{item.label}}</text>
+        </view>
+    </scroll-view>
+
+    <view class="state-card card" wx:if="{{viewState === 'loading'}}">
+        <view class="spinner"></view>
+        <text class="state-title">Loading the map...</text>
+        <text class="muted">Getting the stories ready for you.</text>
+    </view>
+
+    <view class="state-card card" wx:elif="{{viewState === 'empty'}}">
+        <text class="state-icon">○</text>
+        <text class="state-title">No places found</text>
+        <text class="muted">Try another English keyword or pick a different region.</text>
+        <button class="primary-button" bindtap="clearKeyword">Clear search</button>
+    </view>
+
+    <view class="state-card card state-card-error" wx:elif="{{viewState === 'error'}}">
+        <text class="state-icon">!</text>
+        <text class="state-title">Something went wrong</text>
+        <text class="muted">We could not load the local content.</text>
+        <button class="primary-button" bindtap="handleRetry">Try again</button>
+    </view>
+
+    <view wx:else>
+        <view class="list-head">
+            <text class="section-title">Discover</text>
+            <text class="list-count">{{places.length}} places</text>
+        </view>
+        <view class="place-grid">
+            <view class="place-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+                <view class="card-top" style="background-color: {{item.color}}">
+                    <text class="card-emoji">{{item.emoji}}</text>
+                    <text class="card-region">{{item.region}}</text>
+                    <text wx:if="{{item.fav}}" class="card-fav">★</text>
+                </view>
+                <view class="card-body">
+                    <view class="card-name-row">
+                        <text class="card-name">{{item.name}}</text>
+                        <text class="card-cn">{{item.cn}}</text>
+                    </view>
+                    <text class="card-tagline">{{item.tagline}}</text>
+                    <view class="card-foot">
+                        <text class="card-hero">{{item.hero}}</text>
+                        <text class="card-arrow">→</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="action-row">
+        <view class="action-card card" bindtap="openQuiz">
+            <text class="action-emoji">✎</text>
+            <text class="action-title">Culture Quiz</text>
+            <text class="action-desc">10 quick questions · best {{bestScore}}/10</text>
+        </view>
+        <view class="action-card card" bindtap="openFavorites">
+            <text class="action-emoji">★</text>
+            <text class="action-title">My Places</text>
+            <text class="action-desc">{{favoritesCount}} saved places</text>
+        </view>
+    </view>
+
+    <view class="back-row" bindtap="goMap">
+        <text>← Back to the journey map</text>
+    </view>
+
+    <view class="footer">
+        <text>Read in English. Travel with curiosity.</text>
+    </view>
+</view>

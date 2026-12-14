@@ -1,0 +1,42 @@
+<view class="page-shell">
+    <view class="quiz-head">
+        <text class="eyebrow">CULTURE QUIZ</text>
+        <text class="title">How well do you know China?</text>
+        <text class="muted">Ten short questions about the places, food and heritage in this guide.</text>
+    </view>
+
+    <view wx:if="{{finished}}" class="result-card card">
+        <text class="result-emoji">🎉</text>
+        <text class="result-title">Quiz complete!</text>
+        <text class="result-score">{{correct}} / {{total}}</text>
+        <text class="muted">Your best score so far: {{bestScore}} / {{total}}</text>
+        <button class="quiz-button" bindtap="restart">Try again</button>
+        <view class="back-row" bindtap="goHome">
+            <text>← Back to the journey map</text>
+        </view>
+    </view>
+
+    <view wx:else>
+        <view class="progress-row">
+            <text class="progress-text">{{progressText}}</text>
+            <text class="progress-score">Score {{correct}}</text>
+        </view>
+        <view class="progress-track">
+            <view class="progress-fill" style="width: {{(index + 1) * 100 / total}}%"></view>
+        </view>
+
+        <view class="question-card card">
+            <text class="question-text">{{question}}</text>
+            <view class="options">
+                <view class="option option-{{item.state}}" wx:for="{{optionList}}" wx:key="index" data-index="{{item.index}}" bindtap="choose">
+                    <text class="option-letter">{{item.letter}}</text>
+                    <text class="option-text">{{item.text}}</text>
+                </view>
+            </view>
+            <view wx:if="{{feedback}}" class="feedback">
+                <text>{{feedback}}</text>
+            </view>
+            <button class="quiz-button" bindtap="next">{{nextLabel}}</button>
+        </view>
+    </view>
+</view>
